@@ -28,12 +28,7 @@ fn get_counts(ids: &[i32]) -> io::Result<HashMap<i32, i32>> {
     Ok(counts)
 }
 
-
-fn main() -> io::Result<()> {
-    let raw_ids = read_ids()?;
-    let counts_map = get_counts(&raw_ids)?;
-
-    let mut pairs: Vec<(i32, i32)> = counts_map.into_iter().collect();
+fn print_top_three(pairs: &mut [(i32, i32)]) -> io::Result<()> {
     pairs.sort_by_key(|&(_, v)| Reverse(v));
 
     let top_three: Vec<i32> = pairs
@@ -46,6 +41,17 @@ fn main() -> io::Result<()> {
 
     println!("Top 3 IDs: {:?}", top_three);
     println!("Multiplied Together: {:?}", multiplied);
+
+    Ok(())
+}
+
+
+fn main() -> io::Result<()> {
+    let raw_ids = read_ids()?;
+    let counts_map = get_counts(&raw_ids)?;
+
+    let mut pairs: Vec<(i32, i32)> = counts_map.into_iter().collect();
+    print_top_three(&mut pairs)?;
 
     Ok(())
 }
